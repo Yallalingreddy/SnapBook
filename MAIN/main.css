@@ -1,0 +1,89 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at top right, #134e4a, #18181b 65%);
+  color: #18181b;
+}
+
+.portal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.brand-badge {
+  display: inline-block;
+  background: #f0fdfa;
+  color: #0d7377;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  color: #18181b;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.portal-btn.primary {
+  background: #0d7377;
+  color: #ffffff;
+}
+.portal-btn.primary:hover {
+  background: #09595c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(13, 115, 119, 0.28);
+}
+
+.portal-btn.secondary {
+  background: #f8fafc;
+  color: #18181b;
+  border-color: #e2e8f0;
+}
+.portal-btn.secondary:hover {
+  border-color: #0d7377;
+  background: #f0fdfa;
+  transform: translateY(-2px);
+}
+
+.btn-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
+.btn-desc { font-size: 0.85rem; opacity: 0.85; }

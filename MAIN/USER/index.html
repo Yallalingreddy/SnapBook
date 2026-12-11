@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapBook — Professional Photography Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#home" class="logo">📸 Snap-Book</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#photographers">Photographers</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li id="profileLink" style="display: none;"><a href="#profile" class="nav-pill">My Profile</a></li>
+        <li id="authLink"><a href="#auth" class="nav-pill">Login / Signup</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Premium Photography Studio</span>
+      <h1>Capture Your Perfect Moments</h1>
+      <p>Weddings, portraits, corporate events, and commercial shoots crafted by experienced visual storytellers.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">Book a Session</a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section class="section profile-section" id="profile" style="display: none;">
+    <div class="container">
+      <h2 class="section-title">Your Profile</h2>
+      <div class="profile-dashboard">
+        <div class="profile-header">
+          <div class="profile-avatar-large">
+            <img id="profile-pic" src="" alt="Profile Picture">
+            <div id="profile-initials" class="avatar-initials">U</div>
+          </div>
+          <div class="profile-details">
+            <h3 id="profile-name">User</h3>
+            <p id="profile-email"></p>
+          </div>
+          <button id="logoutBtn" class="logout-btn">Log Out</button>
+        </div>
+
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="info" onclick="showTab('info')">Account Info</button>
+          <button class="tab-btn" data-tab="bookings" onclick="showTab('bookings')">Booking History</button>
+          <button class="tab-btn" data-tab="gallery" onclick="showTab('gallery')">My Gallery</button>
+        </div>
+
+        <div id="info" class="tab-content active">
+          <h4>Account Information</h4>
+          <div id="profileFeedback" class="feedback-banner" style="display:none;"></div>
+          <form id="profileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-name">Full Name</label>
+                <input type="text" id="edit-name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="edit-phone">Phone Number</label>
+                <input type="tel" id="edit-phone" name="phone" placeholder="+91 98765 43210">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="edit-profile-pic">Profile Picture URL (optional)</label>
+              <input type="url" id="edit-profile-pic" name="profilePicUrl" placeholder="https://example.com/photo.jpg">
+            </div>
+            <button type="submit" class="submit-btn">Save Changes</button>
+          </form>
+        </div>
+
+        <div id="bookings" class="tab-content">
+          <div class="tab-header-row">
+            <h4>My Bookings</h4>
+            <button type="button" class="refresh-btn" id="refreshMyBookings">↻ Refresh</button>
+          </div>
+          <div id="bookings-list" class="booking-list">
+            <p class="empty-message">You have no bookings yet.</p>
+          </div>
+        </div>
+
+        <div id="gallery" class="tab-content">
+          <h4>My Photo Gallery</h4>
+          <div id="photo-gallery" class="photo-grid">
+            <p class="empty-message">Your delivered session photos will appear here after your shoot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Section -->
+  <section class="section auth-section" id="auth">
+    <div class="container">
+      <h2 class="section-title" id="auth-title">Login to Your Account</h2>
+      <div class="auth-container">
+        <div id="authFeedback" class="feedback-banner" style="display:none;"></div>
+        <form id="authForm">
+          <div class="form-group" id="name-group" style="display: none;">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" name="name" placeholder="Enter your full name">
+          </div>
+          <div class="form-group" id="phone-group" style="display: none;">
+            <label for="auth-phone">Phone Number</label>
+            <input type="tel" id="auth-phone" name="phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" name="password" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="submit-btn" id="auth-btn">Log In</button>
+          <div class="auth-toggle">
+            <p id="toggle-text">Don't have an account? <a href="#" id="toggle-auth">Sign Up</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">Our Photography Services</h2>
+      <p class="section-subtitle">Transparent pricing with flexible appointment slots</p>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Populated dynamically from GET /api/services -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Photographers Section -->
+  <section class="section alt-bg" id="photographers">
+    <div class="container">
+      <h2 class="section-title">Meet Our Expert Photographers</h2>
+      <p class="section-subtitle">Dedicated specialists for every style of shoot</p>
+      <div class="photographers-grid">
+        <div class="photographer-card">
+          <div class="photographer-avatar">AK</div>
+          <h4>Arjun Kumar</h4>
+          <p class="specialty">Wedding & Portrait Specialist</p>
+          <div class="rating">★★★★★ <span>4.9/5</span></div>
+          <p class="bio">8+ years capturing candid wedding stories and timeless portraits.</p>
+        </div>
+        <div class="photographer-card">
+          <div class="photographer-avatar">PS</div>
+          <h4>Priya Sharma</h4>
+          <p class="specialty">Fashion & Commercial</p>
+          <div class="rating">★★★★★ <span>4.8/5</span></div>
+          <p class="bio">Editorial and product specialist with studio lighting expertise.</p>
+        </div>
+        <div class="photographer-card">
+          <div class="photographer-avatar">RG</div>
+          <h4>Raj Gupta</h4>
+          <p class="specialty">Event & Corporate</p>
+          <div class="rating">★★★★★ <span>4.9/5</span></div>
+          <p class="bio">Trusted coverage for conferences, galas, and private celebrations.</p>
+        </div>
+        <div class="photographer-card">
+          <div class="photographer-avatar">SK</div>
+          <h4>Sneha Kapoor</h4>
+          <p class="specialty">Maternity & Family</p>
+          <div class="rating">★★★★★ <span>5.0/5</span></div>
+          <p class="bio">Warm, natural-light sessions for families and newborns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <h2 class="section-title">Book Your Session</h2>
+        <p class="section-subtitle">Pick a service, date, and an open time slot — confirmed slots lock automatically.</p>
+
+        <div id="bookingFeedback" class="feedback-banner" style="display:none;"></div>
+
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service">Select Service</label>
+              <select id="service" name="service" required>
+                <option value="">-- Choose Service --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Select Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Available Time Slot <span id="slotHint" class="slot-hint">(Choose a date to check live availability)</span></label>
+            <div id="timeSlotsGrid" class="slots-grid"></div>
+            <input type="hidden" id="time" name="time" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="payment-method">Payment Method</label>
+              <select id="payment-method" name="payment-method" required>
+                <option value="">-- Choose Payment Method --</option>
+                <option value="UPI">UPI</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Wallet">Wallet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Estimated Total</label>
+              <div class="price-summary-box" id="selectedPriceDisplay">₹0</div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="bookingSubmitBtn">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p class="footer-brand">📸 Snap-Book Photography Studio</p>
+      <p>Phone: +91 9686493314 &nbsp;|&nbsp; Email: yallalingreddy18@gmail.com</p>
+      <p class="copyright">© 2026 Snap-Book. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

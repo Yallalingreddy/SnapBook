@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — SnapBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="brand-pill">📸 SnapBook Admin</div>
+    <h1>Admin Sign In</h1>
+    <p class="login-subtitle">Access bookings, users, services, and revenue analytics</p>
+
+    <form id="adminLoginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="admin" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+      <button type="submit" class="primary-btn">Sign In to Dashboard</button>
+      <p id="loginError" class="error-text"></p>
+    </form>
+    <a href="../main.html" class="back-link">← Back to Role Selection</a>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

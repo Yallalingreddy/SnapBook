@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapBook — Photography Booking Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main class="portal-card">
+    <div class="brand-badge">📸 SnapBook Studio</div>
+    <h1>Welcome to SnapBook</h1>
+    <p class="subtitle">Choose how you would like to continue</p>
+
+    <div class="btn-group">
+      <button class="portal-btn primary" onclick="goToUser()">
+        <span class="btn-title">User Portal</span>
+        <span class="btn-desc">Explore services & book photography sessions</span>
+      </button>
+      <button class="portal-btn secondary" onclick="goToAdmin()">
+        <span class="btn-title">Admin Dashboard</span>
+        <span class="btn-desc">Manage bookings, users, services & revenue</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

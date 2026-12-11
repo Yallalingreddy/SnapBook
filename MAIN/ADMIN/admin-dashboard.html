@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — SnapBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">📸 Snap-Book<span>Admin Panel</span></div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="overview">Overview & Charts</button>
+      <button class="nav-item" data-section="bookings">All Bookings</button>
+      <button class="nav-item" data-section="users">Registered Users</button>
+      <button class="nav-item" data-section="services">Services Catalog</button>
+    </nav>
+    <button id="logoutBtn" class="sidebar-logout">Log Out</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 id="pageHeading">Overview & Analytics</h1>
+        <p class="topbar-sub">Live data synced with Spring Boot & MySQL</p>
+      </div>
+      <button id="refreshAllBtn" class="secondary-btn">↻ Refresh Data</button>
+    </header>
+
+    <div id="adminBanner" class="admin-banner" style="display:none;"></div>
+
+    <!-- KPI Cards (always visible in overview) -->
+    <section id="section-overview" class="dash-section active">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Bookings</span>
+          <strong id="totalBookings">0</strong>
+          <small id="pendingSubtext">0 pending</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Confirmed Revenue</span>
+          <strong id="totalRevenue">₹0</strong>
+          <small>From accepted bookings</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Avg. Accepted Booking</span>
+          <strong id="avgBookingValue">₹0</strong>
+          <small>Per confirmed shoot</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Registered Users</span>
+          <strong id="totalUsers">0</strong>
+          <small>Active accounts</small>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="panel">
+          <h2>Bookings by Service</h2>
+          <div class="chart-wrap"><canvas id="bookingsChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>Revenue by Service (₹)</h2>
+          <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookings Management -->
+    <section id="section-bookings" class="dash-section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Appointment Bookings</h2>
+          <div class="filter-bar">
+            <input type="text" id="bookingSearch" placeholder="Search customer or service...">
+            <select id="statusFilter">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registered Users -->
+    <section id="section-users" class="dash-section">
+      <div class="panel">
+        <h2>Registered Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography Services -->
+    <section id="section-services" class="dash-section">
+      <div class="panel">
+        <h2>Add Photography Service</h2>
+        <form id="addServiceForm" class="inline-form">
+          <input type="text" id="svcName" placeholder="Service Name" required>
+          <input type="number" id="svcPrice" placeholder="Price (₹)" min="500" required>
+          <input type="text" id="svcIcon" placeholder="Icon (e.g. 📸)" maxlength="4">
+          <input type="text" id="svcDesc" placeholder="Short description" required>
+          <button type="submit" class="primary-btn">Add Service</button>
+        </form>
+      </div>
+      <div class="panel" style="margin-top: 20px;">
+        <h2>Active Services</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminServicesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

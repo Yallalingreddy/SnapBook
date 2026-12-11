@@ -1,0 +1,10 @@
+# Compiled Java / Maven files
+backend/target/
+*.class
+*.jar
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
